@@ -3,25 +3,106 @@
 @tailwind utilities;
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #fff0f5;
+  --foreground: #382b35;
+  --kfc-cherry: #e75480;
+  --kfc-rose: #d9829a;
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #fff0f5;
+    --foreground: #382b35;
   }
 }
 
 body {
   color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
+  background:
+    radial-gradient(1200px 600px at 85% -10%, rgba(217, 130, 154, 0.16), transparent 60%),
+    radial-gradient(900px 500px at -10% 20%, rgba(231, 84, 128, 0.08), transparent 55%),
+    var(--background);
+  background-attachment: fixed;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: rgba(231, 84, 128, 0.25);
+  color: #382b35;
+}
+
+/* Slim, theme-matched scrollbar */
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+::-webkit-scrollbar-track {
+  background: #fff0f5;
+}
+::-webkit-scrollbar-thumb {
+  background: #f3dce5;
+  border-radius: 8px;
+  border: 2px solid #fff0f5;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #d9829a;
 }
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
   }
+
+  .font-serif {
+    font-family: Georgia, 'Times New Roman', serif;
+  }
+}
+
+/* ---- KFC motion & surface polish ---- */
+@keyframes kfc-fade-in {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes kfc-float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+@keyframes kfc-shimmer {
+  0% { background-position: -200% 0; }
+  100% { background-position: 200% 0; }
+}
+
+.animate-fadeIn {
+  animation: kfc-fade-in 0.5s ease-out both;
+}
+.animate-float {
+  animation: kfc-float 5s ease-in-out infinite;
+}
+
+/* Soft card lift used across grids */
+.kfc-card {
+  transition: transform 0.25s ease, box-shadow 0.25s ease, border-color 0.25s ease;
+}
+.kfc-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 20px 40px -12px rgba(217, 130, 154, 0.25);
+}
+
+/* Masonry columns helper (Pinterest-style feed) */
+.kfc-masonry {
+  column-gap: 1.25rem;
+}
+.kfc-masonry > * {
+  break-inside: avoid;
+  margin-bottom: 1.25rem;
+}
+
+/* Gradient text helper */
+.kfc-gradient-text {
+  background: linear-gradient(90deg, #d9829a, #e75480, #a8435f);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
